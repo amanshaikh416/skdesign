@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SK Designs | Premium Interactive Scroll & Fire Safety Showcase</title>
+  <meta name="description" content="Experience the high-definition interactive scrolling blueprint showcase of SK Designs. Professional fire fighting designs, layouts, and safety engineering planning.">
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome & Material Symbols for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#D32F2F", // Fire Red
+            secondary: "#1A1A1A",
+            "background-light": "#FFF8F7", // Creamy background
+            "background-dark": "#121212",
+          },
+          fontFamily: {
+            display: ["Outfit", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "12px",
+            'xl': "18px",
+          },
+        },
+      },
+    };
+  </script>
+  
+  <!-- Custom CSS (compiled/processed scroll styles) -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .dark .glass-card {
+      background: rgba(30, 30, 30, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 transition-colors duration-300">
+
+
+
+  <!-- Ambient Light Blobs -->
+  <div class="ambient-glow" id="ambient-glow-1"></div>
+  <div class="ambient-glow" id="ambient-glow-2"></div>
+
+  <!-- Navigation Bar from code.html -->
+  <nav class="absolute top-0 left-0 w-full z-50 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg shadow-lg shadow-primary/20">
+            <span class="material-symbols-outlined text-white">fire_extinguisher</span>
+          </div>
+          <span class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">SK <span class="text-primary font-light text-xl">DESIGNS</span></span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a class="hover:text-primary transition-colors font-bold text-xl text-slate-950 dark:text-white" href="#services">Services</a>
+          <a class="hover:text-primary transition-colors font-bold text-xl text-slate-950 dark:text-white" href="#calculator">Calculator</a>
+          <a class="hover:text-primary transition-colors font-bold text-xl text-slate-950 dark:text-white" href="#pricing">Pricing</a>
+          <a class="hover:text-primary transition-colors font-bold text-xl text-slate-950 dark:text-white" href="#contact">Contact Us</a>
+          <a class="px-7 py-3.5 bg-primary text-white rounded-full font-bold text-xl hover:bg-red-700 transition-all shadow-lg shadow-primary/20" href="#contact">Get a Quote</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-950 dark:text-white" onclick="document.documentElement.classList.toggle('dark')">
+            <span class="material-symbols-outlined font-bold">contrast</span>
+          </button>
+          <!-- Hamburger Button (hidden on desktop) -->
+          <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-950 dark:text-white md:hidden focus:outline-none" aria-label="Toggle Navigation Menu">
+            <span class="material-symbols-outlined text-2xl font-bold">menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Collapsible Mobile Menu Panel -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 absolute top-full left-0 w-full z-40 shadow-xl transition-all duration-300 origin-top transform scale-y-0 opacity-0">
+      <div class="px-4 pt-4 pb-6 space-y-3 flex flex-col items-center">
+        <a class="w-full text-center py-3 hover:text-primary transition-colors font-bold text-lg text-slate-950 dark:text-white border-b border-slate-100 dark:border-slate-850" href="#services">Services</a>
+        <a class="w-full text-center py-3 hover:text-primary transition-colors font-bold text-lg text-slate-950 dark:text-white border-b border-slate-100 dark:border-slate-850" href="#calculator">Calculator</a>
+        <a class="w-full text-center py-3 hover:text-primary transition-colors font-bold text-lg text-slate-950 dark:text-white border-b border-slate-100 dark:border-slate-850" href="#pricing">Pricing</a>
+        <a class="w-full text-center py-3 hover:text-primary transition-colors font-bold text-lg text-slate-950 dark:text-white border-b border-slate-100 dark:border-slate-850" href="#contact">Contact Us</a>
+        <a class="w-full text-center py-3.5 bg-primary text-white rounded-xl font-bold text-lg hover:bg-red-700 transition-all shadow-lg shadow-primary/20 block text-center" href="#contact">Get a Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Interactive Scroll Animation Section -->
+  <div class="scroll-container" id="scroll-container">
+    
+    <!-- Sticky Canvas Wrapper -->
+    <div class="canvas-wrapper">
+      <canvas id="animation-canvas"></canvas>
+
+      <!-- Scroll/Swipe Prompt -->
+      <div class="scroll-prompt" id="scroll-prompt">
+        <div class="mouse-icon">
+          <div class="wheel"></div>
+        </div>
+        <span>SCROLL TO EXPLORE BLUEPRINTS</span>
+      </div>
+
+      <!-- Hero Card Centered (Frames 0 - 59) with No Background -->
+      <div class="hero-overlay-center active" id="card-hero">
+        <h1 class="text-4xl lg:text-6xl font-bold text-white leading-[1.1] mb-4">
+          Fire Fighting <br/>
+          <span class="text-primary">Design &amp; Planning</span>
+        </h1>
+        <p class="text-base text-slate-300 dark:text-slate-400 mb-6 max-w-2xl leading-relaxed">
+          Ensuring safety and precision for every structure. Expert engineering solutions for hydrant systems, sprinklers, and NOC compliance.
+        </p>
+      </div>
+
+      <!-- Quick Action Floating Buttons -->
+      <div class="floating-actions">
+        <button id="btn-toggle-sound" class="floating-btn" title="Ambient Theme Audio Toggle">
+          <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+        <button id="btn-scroll-top" class="floating-btn" title="Back to Top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Background Ambient Audio -->
+  <audio id="ambient-audio" loop src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav"></audio>
+
+  <!-- Services section -->
+  <section class="py-24 bg-[#FAF8F5] dark:bg-slate-900 text-slate-800 dark:text-slate-200 relative z-10 transition-colors duration-300" id="services">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-primary font-bold tracking-widest uppercase text-sm">Our Engineering Offerings</span>
+        <h2 class="text-4xl lg:text-5xl font-extrabold mt-2 mb-4 text-slate-900 dark:text-white tracking-tight">Fire Fighting Design &amp; Planning</h2>
+        <div class="h-1.5 w-24 bg-primary mx-auto rounded-full"></div>
+        <p class="text-slate-650 dark:text-slate-400 max-w-2xl mx-auto mt-4 text-lg">
+          NOC-compliant plans engineered as per regulations for residential high-rises, factories, warehouses, commercial hubs, and educational complexes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+        <!-- Service 1: Hydrant Systems -->
+        <div class="p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-primary/50 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 sm:w-14 sm:h-14 bg-red-50 dark:bg-red-900/20 text-primary rounded-lg sm:rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-xl sm:text-3xl">fire_hydrant</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold mb-2 sm:mb-3 text-slate-900 dark:text-white">Hydrant Systems</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Design of external yard hydrants, internal wet/dry risers, landing valves, and canvas hose installations to provide rapid direct water supply.
+            </p>
+          </div>
+          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-700 text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider">
+            High-Pressure Compliance
+          </div>
+        </div>
+
+        <!-- Service 2: Sprinkler Systems -->
+        <div class="p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-primary/50 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 sm:w-14 sm:h-14 bg-red-50 dark:bg-red-900/20 text-primary rounded-lg sm:rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-xl sm:text-3xl">shower</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold mb-2 sm:mb-3 text-slate-900 dark:text-white">Sprinkler Systems</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Automatic heat-sensitive sprinkler heads, control valve configurations, alarm check valves, and piping layouts engineered for specific hazard ratings.
+            </p>
+          </div>
+          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-700 text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider">
+            Automatic Suppression
+          </div>
+        </div>
+
+        <!-- Service 3: Water Curtain & Drenchers -->
+        <div class="p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-primary/50 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 sm:w-14 sm:h-14 bg-red-50 dark:bg-red-900/20 text-primary rounded-lg sm:rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-xl sm:text-3xl">blur_on</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold mb-2 sm:mb-3 text-slate-900 dark:text-white">Water Curtain &amp; Drenchers</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Deluge systems creating physical thermal barriers to protect structural openings, window panes, and block heat transmission between zones.
+            </p>
+          </div>
+          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-700 text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider">
+            Exposure Protection
+          </div>
+        </div>
+
+        <!-- Service 4: Pump Room -->
+        <div class="p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-primary/50 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 sm:w-14 sm:h-14 bg-red-50 dark:bg-red-900/20 text-primary rounded-lg sm:rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-xl sm:text-3xl">engineering</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold mb-2 sm:mb-3 text-slate-900 dark:text-white">Pump Room Detailing</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Main fire pumps, standby diesel engines, jockey maintenance pumps, suction manifolds, and pressure relief sizing calculations.
+            </p>
+          </div>
+          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-700 text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider">
+            Hydraulic Powerhouse
+          </div>
+        </div>
+
+        <!-- Service 5: Schematic Plan -->
+        <div class="p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-primary/50 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 sm:w-14 sm:h-14 bg-red-50 dark:bg-red-900/20 text-primary rounded-lg sm:rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-xl sm:text-3xl">schema</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold mb-2 sm:mb-3 text-slate-900 dark:text-white">Schematic Plans</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Standardized single-line diagrams showing flow paths, piping sizing, controls, alarms, risers, and valve operations for fire safety review.
+            </p>
+          </div>
+          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-700 text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider">
+            Single Line Layouts
+          </div>
+        </div>
+
+        <!-- Service 6: Alarm Systems & Detection -->
+        <div class="p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-primary/50 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 sm:w-14 sm:h-14 bg-red-50 dark:bg-red-900/20 text-primary rounded-lg sm:rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-xl sm:text-3xl">sensors</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold mb-2 sm:mb-3 text-slate-900 dark:text-white">Alarm &amp; Fire Detection</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Intelligent addressable smoke and heat detector networks, manual call points, fire alarm control panels (FACP), and visual warning hooters.
+            </p>
+          </div>
+          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-700 text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider">
+            Early Fire Warnings
+          </div>
+        </div>
+
+        <!-- Service 7: Fire & Alarm Looping -->
+        <div class="p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-primary/50 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 sm:w-14 sm:h-14 bg-red-50 dark:bg-red-900/20 text-primary rounded-lg sm:rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-xl sm:text-3xl">loop</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold mb-2 sm:mb-3 text-slate-900 dark:text-white">Fire &amp; Alarm Looping</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Addressable loop cable layouts divided into zones, circuit integrity protections, isolators, and signaling line calculations.
+            </p>
+          </div>
+          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-700 text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider">
+            Reliable Signal Integrity
+          </div>
+        </div>
+
+        <!-- Service 8: BOQ & Site Visits -->
+        <div class="p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-primary/50 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 sm:w-14 sm:h-14 bg-red-50 dark:bg-red-900/20 text-primary rounded-lg sm:rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-xl sm:text-3xl">assignment</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold mb-2 sm:mb-3 text-slate-900 dark:text-white">BOQ &amp; Site Visits</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Precise itemized Bill of Quantities estimations and structural site visits to audit system dimensions, positioning, and compliance requirements.
+            </p>
+          </div>
+          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-700 text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider">
+            Audit &amp; Estimation
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow Section -->
+  <section class="py-24 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 relative z-10 transition-colors duration-300" id="workflow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <span class="text-primary font-bold tracking-widest uppercase text-sm">How We Work</span>
+        <h2 class="text-3xl lg:text-4xl font-bold mt-2 text-slate-900 dark:text-white">Engineering Design Process</h2>
+        <div class="h-1 w-16 bg-primary mx-auto mt-4 rounded-full"></div>
+        <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto mt-4">
+          From the initial architectural drawing intake to final authority submission.
+        </p>
+      </div>
+
+      <div class="relative">
+        <!-- Connecting Line for Desktop -->
+        <div class="hidden lg:block absolute top-1/2 left-0 w-full h-1 bg-slate-100 dark:bg-slate-800 -translate-y-1/2 z-0"></div>
+
+        <div class="grid lg:grid-cols-5 gap-8 relative z-10">
+          <!-- Step 1 -->
+          <div class="bg-[#FAF8F5] dark:bg-slate-900 p-8 rounded-2xl border border-slate-150 dark:border-slate-800 text-center relative group hover:-translate-y-2 transition-all duration-300 shadow-md">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-bold text-lg border-4 border-white dark:border-slate-950 group-hover:bg-primary group-hover:text-white transition-all shadow-md">1</div>
+            <span class="material-symbols-outlined text-4xl text-primary mt-2 mb-4 block">input</span>
+            <h4 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Project Intake</h4>
+            <p class="text-xs text-slate-550 dark:text-slate-400 leading-relaxed">
+              We intake floor plans, elevations, section views, and class usage to map out system scopes.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-[#FAF8F5] dark:bg-slate-900 p-8 rounded-2xl border border-slate-150 dark:border-slate-800 text-center relative group hover:-translate-y-2 transition-all duration-300 shadow-md">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-bold text-lg border-4 border-white dark:border-slate-950 group-hover:bg-primary group-hover:text-white transition-all shadow-md">2</div>
+            <span class="material-symbols-outlined text-4xl text-primary mt-2 mb-4 block">calculate</span>
+            <h4 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Zone Calculation</h4>
+            <p class="text-xs text-slate-550 dark:text-slate-400 leading-relaxed">
+              Calculating flow ratings, pipe friction, pressure drops, loop loads, and pump head requirements.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-[#FAF8F5] dark:bg-slate-900 p-8 rounded-2xl border border-slate-150 dark:border-slate-800 text-center relative group hover:-translate-y-2 transition-all duration-300 shadow-md">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-bold text-lg border-4 border-white dark:border-slate-950 group-hover:bg-primary group-hover:text-white transition-all shadow-md">3</div>
+            <span class="material-symbols-outlined text-4xl text-primary mt-2 mb-4 block">draw</span>
+            <h4 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">AutoCAD Drafting</h4>
+            <p class="text-xs text-slate-550 dark:text-slate-400 leading-relaxed">
+              Laying out internal risers, sprinkler ranges, looping lines, and equipment coordinates in details.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-[#FAF8F5] dark:bg-slate-900 p-8 rounded-2xl border border-slate-150 dark:border-slate-800 text-center relative group hover:-translate-y-2 transition-all duration-300 shadow-md">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-bold text-lg border-4 border-white dark:border-slate-950 group-hover:bg-primary group-hover:text-white transition-all shadow-md">4</div>
+            <span class="material-symbols-outlined text-4xl text-primary mt-2 mb-4 block">article</span>
+            <h4 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">BOQ Estimation</h4>
+            <p class="text-xs text-slate-550 dark:text-slate-400 leading-relaxed">
+              Preparing materials take-off list with itemized counts, engineering spec ratings, and piping lengths.
+            </p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="bg-[#FAF8F5] dark:bg-slate-900 p-8 rounded-2xl border border-slate-150 dark:border-slate-800 text-center relative group hover:-translate-y-2 transition-all duration-300 shadow-md">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-bold text-lg border-4 border-white dark:border-slate-950 group-hover:bg-primary group-hover:text-white transition-all shadow-md">5</div>
+            <span class="material-symbols-outlined text-4xl text-primary mt-2 mb-4 block">verified</span>
+            <h4 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">NOC Submission</h4>
+            <p class="text-xs text-slate-550 dark:text-slate-400 leading-relaxed">
+              Exporting print-ready engineering drawings matching Fire Brigade NOC submission formatting norms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Project Cost Calculator Section -->
+  <section class="py-24 bg-[#FAF8F5] dark:bg-slate-900 text-slate-800 dark:text-slate-200 relative z-10 transition-colors duration-300" id="calculator">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-primary font-bold tracking-widest uppercase text-sm">Instant Estimates</span>
+        <h2 class="text-3xl lg:text-4xl font-bold mt-2 text-slate-900 dark:text-white">Interactive Budget Planner</h2>
+        <div class="h-1 w-16 bg-primary mx-auto mt-4 rounded-full"></div>
+        <p class="text-slate-650 dark:text-slate-400 mt-3">Configure your project needs to estimate professional BOQ &amp; Design Plan fees.</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-xl p-8 lg:p-12 border border-slate-100 dark:border-slate-700 grid md:grid-cols-5 gap-8">
+        <!-- Inputs -->
+        <div class="md:col-span-3 space-y-6">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 dark:text-slate-350 mb-3" for="calc-scale">1. Project Scale</label>
+            <select id="calc-scale" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary text-slate-800 dark:text-slate-200 font-medium">
+              <option value="low">Low Rise Project (Downcomer / Residential / Factory)</option>
+              <option value="high">High Rise Project (Standard Commercial / Mid-Rise Apartment)</option>
+              <option value="multi">Multistage Project (Large Industrial Hub / Educational Complex)</option>
+              <option value="special">Standalone Plan or Presentation Templates</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 dark:text-slate-350 mb-3" for="calc-system">2. System Focus</label>
+            <select id="calc-system" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary text-slate-800 dark:text-slate-200 font-medium">
+              <option value="both">Complete Bundle (Fire Fighting &amp; Alarm System)</option>
+              <option value="ff">Fire Fighting System Only</option>
+              <option value="alarm">Alarm System Only</option>
+              <option value="schematic-ff">Schematic Drawing Only (Fire Fighting)</option>
+              <option value="schematic-alarm">Schematic Drawing Only (Alarm System)</option>
+              <option value="template">Presentation Templates Only</option>
+              <option value="visit">Sunday Site Visit &amp; Report Only</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 dark:text-slate-350 mb-3" for="calc-deliverable">3. Scope Deliverable</label>
+            <select id="calc-deliverable" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary text-slate-800 dark:text-slate-200 font-medium">
+              <option value="both">BOQ Estimation &amp; Design Plan</option>
+              <option value="plan">Design Plan Only</option>
+              <option value="boq">BOQ Estimation Only</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Displays -->
+        <div class="md:col-span-2 bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between text-center md:text-left">
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white mb-4 uppercase tracking-wider text-xs">Estimated Fees</h4>
+            <div class="space-y-4 text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-500 dark:text-slate-400">BOQ Sizing Rate:</span>
+                <span id="calc-boq-price" class="font-semibold text-slate-800 dark:text-slate-200">₹0.00</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500 dark:text-slate-400">CAD Drafting Rate:</span>
+                <span id="calc-plan-price" class="font-semibold text-slate-800 dark:text-slate-200">₹0.00</span>
+              </div>
+              <div class="h-px bg-slate-200 dark:bg-slate-800 my-2"></div>
+              <div class="flex justify-between items-baseline">
+                <span class="font-bold text-slate-800 dark:text-white">Est. Total:</span>
+                <span id="calc-total-price" class="text-2xl font-black text-primary">₹0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-calc-request" class="w-full mt-6 bg-primary hover:bg-red-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-primary/20 text-sm flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-lg">arrow_downward</span>
+            Request This Design
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing section -->
+  <section class="py-24 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 relative z-10 transition-colors duration-300" id="pricing">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-primary font-bold tracking-widest uppercase text-sm">Transparent Costing</span>
+        <h2 class="text-3xl lg:text-4xl font-bold mt-2 text-slate-900 dark:text-white">Fire Safety Design Price List</h2>
+        <div class="h-1.5 w-20 bg-primary mx-auto mt-4 rounded-full"></div>
+        <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto mt-4">
+          All prices are fixed rates as per project requirements. Select tabs to examine items.
+        </p>
+      </div>
+
+      <!-- Tab Buttons Group -->
+      <div class="flex flex-nowrap sm:flex-wrap justify-start sm:justify-center gap-3 mb-10 overflow-x-auto pb-4 px-4 scrollbar-none snap-x snap-mandatory">
+        <button id="btn-tab-bundles" class="pricing-tab-btn flex-shrink-0 snap-center px-6 py-3.5 border font-bold text-sm tracking-wide rounded-xl shadow-lg shadow-primary/20 bg-primary text-white border-primary transition-all duration-300 flex items-center gap-2" onclick="window.switchPricingTab('bundles')">
+          <span class="material-symbols-outlined text-lg">layers</span>
+          Complete Bundles (FF &amp; FAFP)
+        </button>
+        <button id="btn-tab-systems" class="pricing-tab-btn flex-shrink-0 snap-center px-6 py-3.5 border font-bold text-sm tracking-wide rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 flex items-center gap-2" onclick="window.switchPricingTab('systems')">
+          <span class="material-symbols-outlined text-lg">widgets</span>
+          Individual System Plans
+        </button>
+        <button id="btn-tab-visits" class="pricing-tab-btn flex-shrink-0 snap-center px-6 py-3.5 border font-bold text-sm tracking-wide rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 flex items-center gap-2" onclick="window.switchPricingTab('visits')">
+          <span class="material-symbols-outlined text-lg">event_note</span>
+          Standalone &amp; Visits
+        </button>
+      </div>
+
+      <!-- Tab 1 Pane: Complete Bundles -->
+      <div id="pane-bundles" class="pricing-pane overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900 transition-all">
+        <table class="hidden md:table w-full text-left border-collapse min-w-[600px]">
+          <thead>
+            <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+              <th class="px-6 py-5 font-bold text-sm tracking-wider uppercase">Project Description (FF &amp; FAFP Combo)</th>
+              <th class="px-6 py-5 font-bold text-sm tracking-wider uppercase text-center w-36">BOQ (₹)</th>
+              <th class="px-6 py-5 font-bold text-sm tracking-wider uppercase text-center w-36">PLAN (₹)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">
+                <span class="block text-base">Low Rise Project</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">Fire Fighting &amp; Alarm System, including schematic diagram of FF &amp; FAFP.</span>
+              </td>
+              <td class="px-6 py-5 text-center font-semibold text-slate-700 dark:text-slate-300">₹3,000.00</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹4,000.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">
+                <span class="block text-base">High Rise Project</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">Fire Fighting &amp; Alarm System, including schematic diagram of FF &amp; FAFP.</span>
+              </td>
+              <td class="px-6 py-5 text-center font-semibold text-slate-700 dark:text-slate-300">₹4,000.00</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹5,000.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">
+                <span class="block text-base">Multistage Project</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">Fire Fighting &amp; Alarm System, including schematic diagram of FF &amp; FAFP.</span>
+              </td>
+              <td class="px-6 py-5 text-center font-semibold text-slate-700 dark:text-slate-300">₹5,000.00</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹7,000.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Mobile Card Layout (Visible only on mobile) -->
+        <div class="block md:hidden p-4 space-y-4">
+          <!-- Item 1 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Combo Bundle</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Low Rise Project</h4>
+              <p class="text-xs text-slate-550 dark:text-slate-400 mt-1">Fire Fighting &amp; Alarm System, including schematic diagram of FF &amp; FAFP.</p>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-700 dark:text-slate-350">₹3,000.00</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹4,000.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Combo Bundle</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">High Rise Project</h4>
+              <p class="text-xs text-slate-550 dark:text-slate-400 mt-1">Fire Fighting &amp; Alarm System, including schematic diagram of FF &amp; FAFP.</p>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-700 dark:text-slate-350">₹4,000.00</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹5,000.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Combo Bundle</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Multistage Project</h4>
+              <p class="text-xs text-slate-550 dark:text-slate-400 mt-1">Fire Fighting &amp; Alarm System, including schematic diagram of FF &amp; FAFP.</p>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-700 dark:text-slate-350">₹5,000.00</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹7,000.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2 Pane: Individual Systems -->
+      <div id="pane-systems" class="pricing-pane hidden overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900 transition-all">
+        <table class="hidden md:table w-full text-left border-collapse min-w-[600px]">
+          <thead>
+            <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+              <th class="px-6 py-5 font-bold text-sm tracking-wider uppercase">System Focus &amp; Project Scale</th>
+              <th class="px-6 py-5 font-bold text-sm tracking-wider uppercase text-center w-36">BOQ (₹)</th>
+              <th class="px-6 py-5 font-bold text-sm tracking-wider uppercase text-center w-36">PLAN (₹)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Low Rise Project (Fire Fighting Only)</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹2,000.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">High Rise Project (Fire Fighting Only)</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹2,500.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Multistage Rise Project (Fire Fighting Only)</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹3,500.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Low Rise Project (Alarm System Only)</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹2,000.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">High Rise Project (Alarm System Only)</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹2,500.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Multistage Rise Project (Alarm Only)</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹3,500.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Mobile Card Layout (Visible only on mobile) -->
+        <div class="block md:hidden p-4 space-y-4">
+          <!-- Card 1 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Fire Fighting Plan</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Low Rise Project</h4>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹2,000.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Fire Fighting Plan</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">High Rise Project</h4>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹2,500.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Fire Fighting Plan</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Multistage Rise Project</h4>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹3,500.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Alarm System Plan</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Low Rise Project</h4>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹2,000.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 5 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Alarm System Plan</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">High Rise Project</h4>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹2,500.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 6 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Alarm System Plan</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Multistage Rise Project</h4>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹3,500.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3 Pane: Standalone Diagrams -->
+      <div id="pane-visits" class="pricing-pane hidden overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900 transition-all">
+        <table class="hidden md:table w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-900 dark:bg-slate-800 text-white">
+              <th class="px-6 py-5 font-bold text-sm tracking-wider uppercase">Deliverable Description</th>
+              <th class="px-6 py-5 font-bold text-sm tracking-wider uppercase text-center w-36">BOQ (₹)</th>
+              <th class="px-6 py-5 font-bold text-sm tracking-wider uppercase text-center w-36">PLAN (₹)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Schematic Plan (Any project, only Fire Fighting)</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹2,000.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Schematic Plan (Any project, only Alarm System)</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹2,000.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Presentation Templates for Fire Fighting &amp; Alarm System</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹4,000.00</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Site Visits &amp; Report (Only Sundays)</td>
+              <td class="px-6 py-5 text-center text-slate-400">—</td>
+              <td class="px-6 py-5 text-center font-bold text-slate-900 dark:text-white">₹3,000.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Mobile Card Layout (Visible only on mobile) -->
+        <div class="block md:hidden p-4 space-y-4">
+          <!-- Card 1 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Drawing / Diagram</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Schematic Plan (Fire Fighting)</h4>
+              <p class="text-xs text-slate-550 dark:text-slate-400 mt-1">Any project size, only Fire Fighting layout.</p>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹2,000.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Drawing / Diagram</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Schematic Plan (Alarm System)</h4>
+              <p class="text-xs text-slate-550 dark:text-slate-400 mt-1">Any project size, only Alarm System layout.</p>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹2,000.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Design Asset</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Presentation Templates</h4>
+              <p class="text-xs text-slate-550 dark:text-slate-400 mt-1">Presentation templates for Fire Fighting &amp; Alarm System.</p>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹4,000.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="bg-slate-50 dark:bg-slate-850 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-sm flex flex-col gap-3">
+            <div>
+              <span class="text-xs font-bold text-primary tracking-wide uppercase">Audit / Visit</span>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Site Visits &amp; Report</h4>
+              <p class="text-xs text-slate-550 dark:text-slate-400 mt-1">Professional site audits conducted exclusively on Sundays.</p>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-slate-200/65 dark:border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">BOQ Sizing</span>
+                <span class="text-base font-bold text-slate-400 dark:text-slate-500">—</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider block">CAD Plan</span>
+                <span class="text-lg font-black text-primary">₹3,000.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Alert Box -->
+      <div class="mt-8 p-6 bg-red-50 dark:bg-red-950/20 rounded-2xl border border-red-100 dark:border-red-900/30">
+        <h5 class="text-sm font-bold text-red-800 dark:text-red-400 uppercase tracking-wider flex items-center gap-2 mb-2">
+          <span class="material-symbols-outlined text-lg">warning</span>
+          Standard Design Policy Terms
+        </h5>
+        <ul class="text-sm text-red-750 dark:text-red-300 list-disc list-inside space-y-1">
+          <li><strong>Payment Schedule:</strong> 100% design payments must be completed before the final CAD blueprints and PDF sheets are mailed.</li>
+          <li><strong>CAD Deliverables:</strong> Editable AutoCAD source files (.DWG) and soft copy folders will not be shared until full balance payment has been processed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Section -->
+  <section class="py-20 bg-slate-900 text-white relative overflow-hidden z-10">
+    <div class="absolute top-0 right-0 p-10 opacity-10">
+      <span class="material-symbols-outlined text-[200px]">format_quote</span>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+      <p class="text-2xl md:text-3xl font-medium leading-relaxed mb-8 italic">
+        "Fire safety engineering isn't just about drawing pipelines; it's about drafting the invisible shield that protects lives and structures."
+      </p>
+      <div class="h-1 w-12 bg-primary mx-auto mb-4 rounded-full"></div>
+      <p class="uppercase tracking-widest text-primary font-bold">SK Designs Mission</p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-24 bg-[#FAF8F5] dark:bg-slate-900 text-slate-800 dark:text-slate-200 relative z-10 transition-colors duration-300" id="faq">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-primary font-bold tracking-widest uppercase text-sm">Got Questions?</span>
+        <h2 class="text-3xl lg:text-4xl font-bold mt-2 text-slate-900 dark:text-white">Frequently Asked Questions</h2>
+        <div class="h-1.5 w-16 bg-primary mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ 1 -->
+        <details class="group bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-md transition-all duration-300">
+          <summary class="flex justify-between items-center font-bold text-slate-900 dark:text-white p-6 cursor-pointer select-none">
+            <span>What type of structures require a Fire Brigade NOC?</span>
+            <span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <div class="px-6 pb-6 text-sm text-slate-650 dark:text-slate-400 border-t border-slate-50 dark:border-slate-705 pt-4 leading-relaxed">
+            Local fire codes require official NOC clearances for high-rise buildings, factories, industrial plants, commercial hubs, sports clubs, and educational complexes. Our designs comply fully with local Fire Brigade norms to ensure seamless approvals.
+          </div>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="group bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-md transition-all duration-300">
+          <summary class="flex justify-between items-center font-bold text-slate-900 dark:text-white p-6 cursor-pointer select-none">
+            <span>What is a BOQ and why is it necessary for my project?</span>
+            <span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <div class="px-6 pb-6 text-sm text-slate-650 dark:text-slate-400 border-t border-slate-50 dark:border-slate-705 pt-4 leading-relaxed">
+            A Bill of Quantities (BOQ) lists exact specifications, sizes, counts, and materials for fire pipes, detectors, hydrants, sprinklers, and pump sets. Having a standardized BOQ allows you to get accurate installation bids from contractors and avoid material waste.
+          </div>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details class="group bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-md transition-all duration-300">
+          <summary class="flex justify-between items-center font-bold text-slate-900 dark:text-white p-6 cursor-pointer select-none">
+            <span>Why is the AutoCAD file shared only after full payment?</span>
+            <span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <div class="px-6 pb-6 text-sm text-slate-650 dark:text-slate-400 border-t border-slate-50 dark:border-slate-705 pt-4 leading-relaxed">
+            Editable AutoCAD .DWG vectors are proprietary engineering property and the final deliverable files of our services. In accordance with standard drafting agency guidelines, source files and editable copies are released immediately upon balance payment clearance.
+          </div>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details class="group bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-md transition-all duration-300">
+          <summary class="flex justify-between items-center font-bold text-slate-900 dark:text-white p-6 cursor-pointer select-none">
+            <span>When are site visits and audits conducted?</span>
+            <span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <div class="px-6 pb-6 text-sm text-slate-650 dark:text-slate-400 border-t border-slate-50 dark:border-slate-705 pt-4 leading-relaxed">
+            Site surveys, layout sizing verifications, and compliance audits are conducted exclusively on Sundays. Each visit is followed by a comprehensive audit report detailing design discrepancies and checklist modifications.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact section -->
+  <section class="py-24 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 relative z-10 transition-colors duration-300" id="contact">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-[#FAF8F5] dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-100 dark:border-slate-800">
+        <div class="grid lg:grid-cols-2">
+          <!-- Information Col -->
+          <div class="p-8 lg:p-16 bg-primary text-white flex flex-col justify-between">
+            <div>
+              <span class="text-white/70 font-bold uppercase tracking-widest text-xs">Let's Connect</span>
+              <h2 class="text-4xl font-extrabold mt-2 mb-6 tracking-tight">Secure Your Project Sizing</h2>
+              <p class="text-lg text-white/90 mb-12 font-medium leading-relaxed">
+                Connect with our drafting office for Fire Brigade NOC-compliant drawings, loops, and BOQs.
+              </p>
+            </div>
+            
+            <div class="space-y-6">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined">person</span>
+                </div>
+                <div>
+                  <p class="text-xs text-white/60 uppercase font-bold tracking-wider">Design Consultant</p>
+                  <p class="text-xl font-bold">Asgar Shaikh</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined">call</span>
+                </div>
+                <div>
+                  <p class="text-xs text-white/60 uppercase font-bold tracking-wider">Phone Line</p>
+                  <a class="text-xl font-bold hover:underline" href="tel:+918591826802">+91 8591826802</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined">mail</span>
+                </div>
+                <div>
+                  <p class="text-xs text-white/60 uppercase font-bold tracking-wider">Direct Email</p>
+                  <a class="text-lg font-bold hover:underline" href="mailto:asgarsk200@gmail.com">asgarsk200@gmail.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Form Col -->
+          <div class="p-8 lg:p-16 bg-white dark:bg-slate-900">
+            <form id="contact-form" class="space-y-6">
+              <!-- Web3Forms Config -->
+              <input type="hidden" name="subject" value="New Sizing Consultation Request - SK Designs">
+              <input type="hidden" name="from_name" value="SK Designs Web Showcase">
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 dark:text-slate-350 mb-2" for="name-input">Your Name</label>
+                  <input id="name-input" name="name" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-800 dark:text-slate-200" type="text" placeholder="John Doe"/>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 dark:text-slate-350 mb-2" for="project-type-select">Project Type</label>
+                  <select id="project-type-select" name="project_type" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-800 dark:text-slate-200">
+                    <option value="Residential">Residential High Rise</option>
+                    <option value="Industrial">Industrial Factory / Warehouse</option>
+                    <option value="Commercial">Commercial Hub / Office</option>
+                    <option value="Educational">Educational Institution</option>
+                    <option value="Sports">Sports Club / Recreational</option>
+                    <option value="Low Rise">Low Rise Downcomer Building</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 dark:text-slate-350 mb-2" for="email-input">Email Address</label>
+                  <input id="email-input" name="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-800 dark:text-slate-200" type="email" placeholder="john@example.com"/>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 dark:text-slate-350 mb-2" for="phone-input">Phone Number</label>
+                  <input id="phone-input" name="phone" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-800 dark:text-slate-200" type="tel" placeholder="+91 98765 43210"/>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-350 mb-2" for="message-textarea">Project Description &amp; Requirements</label>
+                <textarea id="message-textarea" name="message" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-800 dark:text-slate-200" placeholder="Describe layout details, floor count, and desired systems..." rows="4"></textarea>
+              </div>
+              
+              <button id="submit-btn" class="w-full bg-slate-900 hover:bg-slate-850 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-bold py-4 rounded-xl transition-all shadow-xl" type="submit">
+                Submit Consultation Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-500 dark:text-slate-400 relative z-10 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-primary flex items-center justify-center rounded text-white">
+          <span class="material-symbols-outlined text-sm">fire_extinguisher</span>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">SK DESIGNS</span>
+      </div>
+      <p class="text-slate-500 text-sm">© 2026 SK Designs. Professional Fire Fighting Design &amp; Planning. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-850 flex items-center justify-center hover:bg-primary hover:text-white transition-all text-slate-650 dark:text-slate-350" href="#" title="Share Website Link">
+          <span class="material-symbols-outlined">share</span>
+        </a>
+        <a class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-850 flex items-center justify-center hover:bg-primary hover:text-white transition-all text-slate-650 dark:text-slate-350" href="tel:+918591826802" title="Call Direct Line">
+          <span class="material-symbols-outlined">call</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom JavaScript -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+>
+</html>

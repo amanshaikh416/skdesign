@@ -1,0 +1,1130 @@
+/* ==========================================================================
+   CSS Design Tokens & Core Settings
+   ========================================================================== */
+:root {
+  --font-primary: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  
+  /* Color Palette */
+  --bg-dark: #0f1013;
+  --text-light: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-dim: rgba(255, 255, 255, 0.35);
+  
+  --color-red: #ff3b30;
+  --color-red-glow: rgba(255, 59, 48, 0.25);
+  --color-orange: #ff9500;
+  --color-orange-glow: rgba(255, 149, 0, 0.25);
+  --color-blue: #007aff;
+  --color-blue-glow: rgba(0, 122, 255, 0.25);
+  --color-green: #34c759;
+  
+  /* Glassmorphism Styles */
+  --glass-bg: rgba(18, 19, 23, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --glass-blur: 16px;
+  
+  /* Easing */
+  --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-speed: 0.4s;
+}
+
+/* ==========================================================================
+   Base Resets and Scrollbar
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-primary);
+  overflow-x: hidden;
+  height: 100%;
+}
+
+/* Custom scrollbar for high-end feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  border: 2px solid var(--bg-dark);
+  transition: background 0.3s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================================
+   Interactive Loading Screen (Preloader)
+   ========================================================================== */
+.preloader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-dark);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s var(--ease-smooth), visibility 0.8s;
+}
+
+.preloader-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-card {
+  width: 380px;
+  padding: 40px;
+  background: rgba(20, 21, 26, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.8s var(--ease-smooth);
+}
+
+.preloader-overlay.fade-out .preloader-card {
+  transform: scale(0.9) translateY(-20px);
+}
+
+.spinner-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 24px;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring__circle {
+  stroke-dasharray: 314.159; /* 2 * PI * r (50) */
+  stroke-dashoffset: 314.159;
+  transition: stroke-dashoffset 0.1s linear, stroke 0.4s ease;
+  stroke-linecap: round;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: -0.5px;
+}
+
+.preloader-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, #ffffff 30%, rgba(255, 255, 255, 0.4) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+
+.preloader-subtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.preloader-bar-container {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.preloader-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-red), var(--color-orange));
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.preloader-status-text {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   Ambient Light & Glowing Background
+   ========================================================================== */
+.ambient-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(140px);
+  opacity: 0.12;
+  transition: background-color 1.5s var(--ease-smooth), transform 3s ease-in-out;
+}
+
+#ambient-glow-1 {
+  top: -200px;
+  left: -200px;
+  background-color: var(--color-red);
+}
+
+#ambient-glow-2 {
+  bottom: -200px;
+  right: -200px;
+  background-color: var(--color-blue);
+}
+
+/* ==========================================================================
+   Main Scrolling Container Layout
+   ========================================================================== */
+.scroll-container {
+  position: relative;
+  width: 100%;
+  /* Canvas pinning space. 600vh total height creates a long, smooth scrolling scrub zone */
+  height: 600vh;
+  z-index: 1;
+}
+
+.canvas-wrapper {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#animation-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  transition: filter 0.5s ease;
+}
+
+/* ==========================================================================
+   Visual Header & Prompt Overlay
+   ========================================================================== */
+.brand-header {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--text-light);
+}
+
+.logo-bold {
+  font-weight: 800;
+}
+
+.logo-light {
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+.header-tag {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-red);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(255, 59, 48, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 59, 48, 0);
+  }
+}
+
+.scroll-prompt {
+  position: absolute;
+  bottom: 180px; /* Sits just above the dashboard */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.scroll-prompt.hide {
+  opacity: 0;
+  transform: translate(-50%, 20px);
+}
+
+.mouse-icon {
+  width: 24px;
+  height: 38px;
+  border: 2px solid var(--text-muted);
+  border-radius: 12px;
+  position: relative;
+}
+
+.mouse-icon .wheel {
+  width: 4px;
+  height: 8px;
+  background-color: var(--text-muted);
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scroll-wheel 1.6s infinite;
+}
+
+@keyframes scroll-wheel {
+  0% { top: 6px; opacity: 1; }
+  50% { top: 16px; opacity: 0.3; }
+  100% { top: 6px; opacity: 1; }
+}
+
+/* ==========================================================================
+   Narrative Text Card Overlays
+   ========================================================================== */
+.narrative-container {
+  position: absolute;
+  top: 18vh;
+  left: 60px;
+  width: 420px;
+  max-width: 90vw;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.narrative-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: auto;
+  
+  /* Initial hidden state */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  visibility: hidden;
+  transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth), visibility 0.6s;
+}
+
+.narrative-card.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+.card-badge {
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.badge-red {
+  background: var(--color-red);
+  box-shadow: 0 4px 12px var(--color-red-glow);
+}
+
+.badge-orange {
+  background: var(--color-orange);
+  box-shadow: 0 4px 12px var(--color-orange-glow);
+}
+
+.badge-blue {
+  background: var(--color-blue);
+  box-shadow: 0 4px 12px var(--color-blue-glow);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-light);
+  line-height: 1.1;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: -6px;
+}
+
+.card-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.card-features {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.feature-tag {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feature-tag i {
+  color: var(--text-light);
+}
+
+/* ==========================================================================
+   HUD Dashboard Controls
+   ========================================================================== */
+.hud-dashboard {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: 20px;
+  z-index: 10;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.hud-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 16px;
+}
+
+/* Row 1: Controls & Milestones */
+.hud-controls {
+  justify-content: flex-start;
+}
+
+.hud-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.hud-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.hud-btn:active {
+  transform: scale(0.95);
+}
+
+.hud-speed-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+
+.hud-select {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: border 0.3s;
+}
+
+.hud-select:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.hud-milestones {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.milestone-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.milestone-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.milestone-btn.active {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-light);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+/* Row 2: Progress Scrubber Slider */
+.hud-scrubber {
+  gap: 16px;
+}
+
+.frame-counter {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  min-width: 24px;
+}
+
+.slider-wrapper {
+  flex-grow: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hud-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.hud-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-light);
+  border: 3px solid var(--color-red);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--color-red-glow);
+  transition: transform 0.2s, background-color 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.hud-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+.slider-progress-track {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-red), var(--color-orange));
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.4s;
+}
+
+/* Row 3: Info HUD details */
+.hud-details {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 12px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-lbl {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+}
+
+.detail-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.highlight-green {
+  color: var(--color-green);
+}
+
+.pulse-indicator {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-green);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse-green 1.5s infinite;
+}
+
+@keyframes pulse-green {
+  0% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0.4; transform: scale(0.9); }
+}
+
+/* ==========================================================================
+   Quick Action Floating Button Overlays
+   ========================================================================== */
+.floating-actions {
+  position: absolute;
+  right: 40px;
+  bottom: 180px; /* Above HUD dashboard */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+}
+
+.floating-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-light);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition: all 0.3s;
+}
+
+.floating-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.floating-btn:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 992px) {
+  .narrative-container {
+    left: 40px;
+    width: calc(100% - 80px);
+    top: 12vh;
+  }
+  
+  .narrative-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-header {
+    top: 20px;
+    left: 20px;
+    right: 20px;
+  }
+  
+  .logo {
+    font-size: 16px;
+  }
+  
+  .narrative-container {
+    left: 20px;
+    width: calc(100% - 40px);
+    top: 10vh;
+  }
+  
+  .card-title {
+    font-size: 22px;
+  }
+  
+  .hud-dashboard {
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  
+  .hud-divider {
+    margin: 0 8px;
+  }
+  
+  .milestone-btn {
+    padding: 6px 12px;
+    font-size: 9px;
+  }
+  
+  .floating-actions {
+    right: 20px;
+    bottom: 200px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hud-milestones {
+    display: none; /* Hide milestones on tiny screens to save space */
+  }
+  
+  .hud-details {
+    display: none; /* Hide details on small mobile screens */
+  }
+  
+  .scroll-prompt {
+    bottom: 120px;
+  }
+}
+
+/* ==========================================================================
+   Theme Adaptations (Light background support)
+   ========================================================================== */
+body.theme-light {
+  background-color: #ebe7df;
+}
+
+body.theme-light .logo-bold {
+  color: #0f1013;
+  transition: color var(--transition-speed) var(--ease-smooth);
+}
+
+body.theme-light .logo-light {
+  color: rgba(15, 16, 19, 0.6);
+  transition: color var(--transition-speed) var(--ease-smooth);
+}
+
+body.theme-light .header-tag {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #0f1013;
+  transition: all var(--transition-speed) var(--ease-smooth);
+}
+
+body.theme-light .scroll-prompt {
+  color: rgba(15, 16, 19, 0.6);
+  transition: color var(--transition-speed) var(--ease-smooth);
+}
+
+body.theme-light .mouse-icon {
+  border-color: rgba(15, 16, 19, 0.6);
+  transition: border-color var(--transition-speed) var(--ease-smooth);
+}
+
+body.theme-light .mouse-icon .wheel {
+  background-color: rgba(15, 16, 19, 0.6);
+  transition: background-color var(--transition-speed) var(--ease-smooth);
+}
+
+/* ==========================================================================
+   Hero Centered Overlay (No Background)
+   ========================================================================== */
+.hero-overlay-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: 900px;
+  max-width: 90vw;
+  text-align: center;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth), visibility 0.8s;
+}
+
+.hero-overlay-center.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Theme Light Hero Text Colors for Legibility */
+body.theme-light #card-hero h1 {
+  color: #0f1013;
+  transition: color var(--transition-speed) var(--ease-smooth);
+}
+
+body.theme-light #card-hero p.text-base {
+  color: rgba(15, 16, 19, 0.7);
+  transition: color var(--transition-speed) var(--ease-smooth);
+}
+
+body.theme-light #card-hero .text-white {
+  color: #0f1013 !important;
+  transition: color var(--transition-speed) var(--ease-smooth);
+}
+
+body.theme-light #card-hero .text-slate-400 {
+  color: rgba(15, 16, 19, 0.6) !important;
+  transition: color var(--transition-speed) var(--ease-smooth);
+}
+
+body.theme-light #card-hero .border-white\/10 {
+  border-color: rgba(15, 16, 19, 0.1) !important;
+  transition: border-color var(--transition-speed) var(--ease-smooth);
+}
+
+/* ==========================================================================
+   Button & Link Hover Animations
+   ========================================================================== */
+button, 
+.hud-btn, 
+.floating-btn, 
+a.bg-primary, 
+button[type="submit"] {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+/* Hover effects for primary red call-to-action buttons */
+a.bg-primary:hover,
+button.bg-primary:hover,
+button[type="submit"]:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 25px rgba(211, 47, 47, 0.5) !important;
+}
+
+a.bg-primary:active,
+button.bg-primary:active,
+button[type="submit"]:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Hover effects for secondary / dark buttons */
+button.bg-slate-900:hover {
+  transform: translateY(-3px) scale(1.04);
+  background-color: #ffffff !important;
+  color: #0f1013 !important;
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15) !important;
+}
+
+button.bg-slate-900:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Floating Action Circle Buttons */
+.floating-btn:hover {
+  transform: translateY(-4px) scale(1.08) !important;
+  box-shadow: var(--glass-shadow), 0 0 15px rgba(255, 255, 255, 0.15) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.floating-btn:active {
+  transform: translateY(-1px) scale(0.95) !important;
+}
+
+/* Theme contrast icon button rotation hover */
+nav button:hover {
+  transform: rotate(15deg) scale(1.1);
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+nav button:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   Scroll Reveal Animations
+   ========================================================================== */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, border-color 0.3s;
+}
+
+.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Service Card Hover Micro-animations */
+#services .grid > div {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#services .grid > div:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  box-shadow: 0 20px 40px rgba(211, 47, 47, 0.08) !important;
+  border-color: rgba(211, 47, 47, 0.35) !important;
+}
+
+.dark #services .grid > div:hover {
+  box-shadow: 0 20px 45px rgba(211, 47, 47, 0.12) !important;
+  border-color: rgba(211, 47, 47, 0.5) !important;
+}
+
+#services .grid > div:hover .w-14 {
+  transform: scale(1.15) rotate(8deg) !important;
+  box-shadow: 0 10px 20px rgba(211, 47, 47, 0.2) !important;
+  background-color: rgba(211, 47, 47, 0.1) !important;
+}
+
+/* Pricing Table Pane Entrance Animation */
+.pricing-pane {
+  animation: paneEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes paneEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* FAQ Collapsible content transition details */
+.faq-content {
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+/* Workflow step badge pulse animation */
+#workflow .grid > div:hover .absolute {
+  animation: pulseActiveBorder 1.5s infinite;
+}
+
+@keyframes pulseActiveBorder {
+  0% {
+    box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(211, 47, 47, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(211, 47, 47, 0);
+  }
+}
+
+/* ==========================================================================
+   Mobile-Specific Media Queries & Responsive Overrides
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Enforce horizontal constraint to prevent messy side scrolling */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    position: relative;
+  }
+  
+  /* Disable sticky scroll container pinning and set to natural viewport height */
+  .scroll-container {
+    height: 100vh !important;
+  }
+
+  .canvas-wrapper {
+    position: relative !important;
+    height: 100vh !important;
+  }
+  
+  /* Hero card overlay text adjustments for readability and layout sizing */
+  .hero-overlay-center {
+    width: 100% !important;
+    max-width: calc(100% - 40px) !important;
+    padding: 0 10px !important;
+  }
+  
+  .hero-overlay-center h1 {
+    font-size: 1.875rem !important; /* 30px / text-3xl */
+    line-height: 1.25 !important;
+    margin-bottom: 8px !important;
+  }
+  
+  .hero-overlay-center p {
+    font-size: 0.875rem !important; /* 14px / text-sm */
+    line-height: 1.5 !important;
+  }
+
+  /* Hamburger Menu Panel Animation */
+  #mobile-menu {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
+  }
+
+  #mobile-menu.show-menu {
+    display: flex !important;
+    transform: scaleY(1) !important;
+    opacity: 1 !important;
+  }
+
+  /* Reposition Floating Action controls on mobile */
+  .floating-actions {
+    right: 16px !important;
+    bottom: 24px !important;
+  }
+  
+  /* Hide desktop menu items completely on mobile */
+  .brand-header .header-tag {
+    display: none !important;
+  }
+
+  /* Adjust spacing in services grid items to fit 2-column format */
+  #services .grid > div {
+    padding: 1.25rem 1rem !important; /* p-5 sm:p-8 */
+    border-radius: 1rem !important;
+  }
+  
+  #services .grid h3 {
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* Adjust workflow line layout spacing on mobile */
+  #workflow .grid > div {
+    padding: 1.75rem 1.25rem !important;
+  }
+}
+
+
